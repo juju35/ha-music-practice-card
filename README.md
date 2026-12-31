@@ -32,6 +32,10 @@ Log practice sessions by instrument and piece and follow progress towards a week
 - **90 px illustrated day/night SVG header** with light/dark theme support
 - **22 languages** with English inline and 21 lazy-loaded translation bundles
 
+## Prerequisites
+
+- Home Assistant 2024.1.0 or newer.
+
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
@@ -72,6 +76,10 @@ illustration_theme: auto # auto | day | night
 | Sessions | Pieces | Weekly | Mini |
 | --- | --- | --- | --- |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/sessions-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/sessions.png" alt="Music Practice sessions" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/pieces-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/pieces.png" alt="Music Practice pieces" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/weekly-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/weekly.png" alt="Music Practice weekly" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/mini-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/mini.png" alt="Music Practice mini" width="200"></picture> |
+
+## How it works
+
+Practice minutes are summed against your weekly goal and bucketed across the seven days of the week. Quick `+15m` and `+30m` outline buttons update the view in place without collapsing scroll position.
 
 ## Development
 

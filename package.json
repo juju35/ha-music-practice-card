@@ -9,9 +9,17 @@
     "check": "npm run build && node --check dist/music-practice-card.js",
     "pretest": "npm run build",
     "test": "node --test test/*.test.mjs",
-    "screenshots": "npm run build && node scripts/screenshots.mjs"
+    "screenshots": "npm run build && node scripts/screenshots.mjs",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=\"report/assembled-*.mjs\" test/*.test.mjs",
+    "precoverage": "npm run build"
   },
-  "keywords": ["home-assistant", "lovelace", "custom-card", "music", "practice"],
+  "keywords": [
+    "home-assistant",
+    "lovelace",
+    "custom-card",
+    "music",
+    "practice"
+  ],
   "license": "MIT",
   "devDependencies": {
     "@mdi/js": "^7.4.47",

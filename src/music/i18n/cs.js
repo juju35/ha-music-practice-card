@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Hudební cvičení",
+  "weekly_goal": "Týdenní cíl",
+  "empty_pieces": "Žádné skladby",
+  "sessions_short": "cv.",
+  "zoom_in": "Rozbalit kartu",
+  "zoom_out": "Sbalit kartu",
+  "ed_title": "Název",
+  "ed_layout": "Rozvržení",
+  "ed_goal": "Týdenní cíl (min)",
+  "ed_illustration": "Zobrazit ilustraci",
+  "ed_illustration_theme": "Téma ilustrace",
+  "ed_zoom": "Výchozí rozbalení",
+  "layout_sessions": "Cvičení",
+  "layout_pieces": "Skladby",
+  "layout_weekly": "Týden",
+  "theme_auto": "Auto (HA motiv)",
+  "theme_day": "Den",
+  "theme_night": "Noc"
+};

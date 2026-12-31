@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Μουσική εξάσκηση",
+  "weekly_goal": "Εβδομαδιαίος στόχος",
+  "empty_pieces": "Δεν προστέθηκαν κομμάτια",
+  "sessions_short": "συν.",
+  "zoom_in": "Επέκταση κάρτας",
+  "zoom_out": "Σύμπτυξη κάρτας",
+  "ed_title": "Τίτλος",
+  "ed_layout": "Διάταξη",
+  "ed_goal": "Εβδομαδιαίος στόχος (λεπτά)",
+  "ed_illustration": "Εμφάνιση εικονογράφησης",
+  "ed_illustration_theme": "Θέμα εικονογράφησης",
+  "ed_zoom": "Ανεπτυγμένη από προεπιλογή",
+  "layout_sessions": "Συνεδρίες",
+  "layout_pieces": "Κομμάτια",
+  "layout_weekly": "Εβδομάδα",
+  "theme_auto": "Αυτόματο (θέμα HA)",
+  "theme_day": "Ημέρα",
+  "theme_night": "Νύχτα"
+};

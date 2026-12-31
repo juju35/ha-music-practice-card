@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Musikübung",
+  "weekly_goal": "Wochenziel",
+  "empty_pieces": "Noch keine Stücke",
+  "sessions_short": "Einh.",
+  "zoom_in": "Karte erweitern",
+  "zoom_out": "Karte einklappen",
+  "ed_title": "Titel",
+  "ed_layout": "Layout",
+  "ed_goal": "Wochenziel (Min.)",
+  "ed_illustration": "Illustration anzeigen",
+  "ed_illustration_theme": "Illustrations-Thema",
+  "ed_zoom": "Standardmäßig erweitert",
+  "layout_sessions": "Übungen",
+  "layout_pieces": "Stücke",
+  "layout_weekly": "Woche",
+  "theme_auto": "Auto (HA-Theme)",
+  "theme_day": "Tag",
+  "theme_night": "Nacht"
+};

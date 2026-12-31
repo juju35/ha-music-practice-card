@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Music Practice",
+  "weekly_goal": "Weekly goal",
+  "empty_pieces": "No pieces added yet",
+  "sessions_short": "sess.",
+  "zoom_in": "Expand card",
+  "zoom_out": "Collapse card",
+  "ed_title": "Title",
+  "ed_layout": "Layout",
+  "ed_goal": "Weekly goal (min)",
+  "ed_illustration": "Show illustration",
+  "ed_illustration_theme": "Illustration theme",
+  "ed_zoom": "Default expanded",
+  "layout_sessions": "Sessions",
+  "layout_pieces": "Pieces",
+  "layout_weekly": "Weekly",
+  "theme_auto": "Auto (HA theme)",
+  "theme_day": "Day",
+  "theme_night": "Night"
+};

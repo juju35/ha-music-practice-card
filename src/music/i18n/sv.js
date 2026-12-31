@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Musikövning",
+  "weekly_goal": "Veckomål",
+  "empty_pieces": "Inga stycken tillagda",
+  "sessions_short": "sess.",
+  "zoom_in": "Expandera kort",
+  "zoom_out": "Minimera kort",
+  "ed_title": "Titel",
+  "ed_layout": "Layout",
+  "ed_goal": "Veckomål (min)",
+  "ed_illustration": "Visa illustration",
+  "ed_illustration_theme": "Illustrationstema",
+  "ed_zoom": "Expanderad som standard",
+  "layout_sessions": "Sessioner",
+  "layout_pieces": "Stycken",
+  "layout_weekly": "Vecka",
+  "theme_auto": "Auto (HA-tema)",
+  "theme_day": "Dag",
+  "theme_night": "Natt"
+};

@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Музикална практика",
+  "weekly_goal": "Седмична цел",
+  "empty_pieces": "Няма добавени пиеси",
+  "sessions_short": "сес.",
+  "zoom_in": "Разгъни картата",
+  "zoom_out": "Свий картата",
+  "ed_title": "Заглавие",
+  "ed_layout": "Оформление",
+  "ed_goal": "Седмична цел (мин)",
+  "ed_illustration": "Покажи илюстрация",
+  "ed_illustration_theme": "Тема на илюстрацията",
+  "ed_zoom": "Разгъната по подразбиране",
+  "layout_sessions": "Сесии",
+  "layout_pieces": "Пиеси",
+  "layout_weekly": "Седмично",
+  "theme_auto": "Авто (HA тема)",
+  "theme_day": "Ден",
+  "theme_night": "Нощ"
+};

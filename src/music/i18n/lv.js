@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Mūzikas vingrināšanās",
+  "weekly_goal": "Nedēļas mērķis",
+  "empty_pieces": "Nav pievienotu skaņdarbu",
+  "sessions_short": "nod.",
+  "zoom_in": "Izvērst kartīti",
+  "zoom_out": "Sakļaut kartīti",
+  "ed_title": "Virsraksts",
+  "ed_layout": "Izkārtojums",
+  "ed_goal": "Nedēļas mērķis (min)",
+  "ed_illustration": "Rādīt ilustrāciju",
+  "ed_illustration_theme": "Ilustrācijas tēma",
+  "ed_zoom": "Pēc noklusējuma izvērsta",
+  "layout_sessions": "Nodarbības",
+  "layout_pieces": "Skaņdarbi",
+  "layout_weekly": "Nedēļa",
+  "theme_auto": "Auto (HA tēma)",
+  "theme_day": "Diena",
+  "theme_night": "Nakts"
+};

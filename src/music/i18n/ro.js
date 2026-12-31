@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Studiu muzical",
+  "weekly_goal": "Obiectiv săptămânal",
+  "empty_pieces": "Nicio piesă adăugată",
+  "sessions_short": "ses.",
+  "zoom_in": "Extinde cardul",
+  "zoom_out": "Restrânge cardul",
+  "ed_title": "Titlu",
+  "ed_layout": "Aspect",
+  "ed_goal": "Obiectiv săptămânal (min)",
+  "ed_illustration": "Afișează ilustrația",
+  "ed_illustration_theme": "Tema ilustrației",
+  "ed_zoom": "Extins implicit",
+  "layout_sessions": "Sesiuni",
+  "layout_pieces": "Piese",
+  "layout_weekly": "Săptămânal",
+  "theme_auto": "Auto (temă HA)",
+  "theme_day": "Zi",
+  "theme_night": "Noapte"
+};

@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Музичко вежбање",
+  "weekly_goal": "Недељни циљ",
+  "empty_pieces": "Нема додатих композиција",
+  "sessions_short": "сес.",
+  "zoom_in": "Прошири картицу",
+  "zoom_out": "Скупи картицу",
+  "ed_title": "Наслов",
+  "ed_layout": "Распоред",
+  "ed_goal": "Недељни циљ (мин)",
+  "ed_illustration": "Прикажи илустрацију",
+  "ed_illustration_theme": "Тема илустрације",
+  "ed_zoom": "Подразумевано проширено",
+  "layout_sessions": "Сесије",
+  "layout_pieces": "Композиције",
+  "layout_weekly": "Недељно",
+  "theme_auto": "Ауто (HA тема)",
+  "theme_day": "Дан",
+  "theme_night": "Ноћ"
+};

@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Glasbena vaja",
+  "weekly_goal": "Tedenski cilj",
+  "empty_pieces": "Ni dodanih skladb",
+  "sessions_short": "vaj",
+  "zoom_in": "Razširi kartico",
+  "zoom_out": "Strni kartico",
+  "ed_title": "Naslov",
+  "ed_layout": "Postavitev",
+  "ed_goal": "Tedenski cilj (min)",
+  "ed_illustration": "Prikaži ilustracijo",
+  "ed_illustration_theme": "Tema ilustracije",
+  "ed_zoom": "Privzeto razširjeno",
+  "layout_sessions": "Vaje",
+  "layout_pieces": "Skladbe",
+  "layout_weekly": "Teden",
+  "theme_auto": "Samodejno (HA tema)",
+  "theme_day": "Dan",
+  "theme_night": "Noč"
+};

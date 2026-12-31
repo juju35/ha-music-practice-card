@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Zenélés",
+  "weekly_goal": "Heti cél",
+  "empty_pieces": "Nincs hozzáadott darab",
+  "sessions_short": "alk.",
+  "zoom_in": "Kártya kibontása",
+  "zoom_out": "Kártya összecsukása",
+  "ed_title": "Cím",
+  "ed_layout": "Elrendezés",
+  "ed_goal": "Heti cél (perc)",
+  "ed_illustration": "Illusztráció megjelenítése",
+  "ed_illustration_theme": "Illusztráció téma",
+  "ed_zoom": "Alapértelmezésben kibontva",
+  "layout_sessions": "Gyakorlások",
+  "layout_pieces": "Darabok",
+  "layout_weekly": "Heti",
+  "theme_auto": "Auto (HA téma)",
+  "theme_day": "Nappal",
+  "theme_night": "Éjszaka"
+};

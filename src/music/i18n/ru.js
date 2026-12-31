@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Музыкальная практика",
+  "weekly_goal": "Цель на неделю",
+  "empty_pieces": "Произведения не добавлены",
+  "sessions_short": "зан.",
+  "zoom_in": "Развернуть карточку",
+  "zoom_out": "Свернуть карточку",
+  "ed_title": "Заголовок",
+  "ed_layout": "Макет",
+  "ed_goal": "Цель на неделю (мин)",
+  "ed_illustration": "Показать иллюстрацию",
+  "ed_illustration_theme": "Тема иллюстрации",
+  "ed_zoom": "Развёрнута по умолчанию",
+  "layout_sessions": "Занятия",
+  "layout_pieces": "Пьесы",
+  "layout_weekly": "Неделя",
+  "theme_auto": "Авто (тема HA)",
+  "theme_day": "День",
+  "theme_night": "Ночь"
+};

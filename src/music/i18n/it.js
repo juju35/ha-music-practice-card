@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Pratica musicale",
+  "weekly_goal": "Obiettivo settimanale",
+  "empty_pieces": "Nessun brano aggiunto",
+  "sessions_short": "sess.",
+  "zoom_in": "Espandi scheda",
+  "zoom_out": "Comprimi scheda",
+  "ed_title": "Titolo",
+  "ed_layout": "Layout",
+  "ed_goal": "Obiettivo settimanale (min)",
+  "ed_illustration": "Mostra illustrazione",
+  "ed_illustration_theme": "Tema illustrazione",
+  "ed_zoom": "Espansa per impostazione predefinita",
+  "layout_sessions": "Sessioni",
+  "layout_pieces": "Brani",
+  "layout_weekly": "Settimana",
+  "theme_auto": "Auto (tema HA)",
+  "theme_day": "Giorno",
+  "theme_night": "Notte"
+};

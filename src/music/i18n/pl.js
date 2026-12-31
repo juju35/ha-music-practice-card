@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Ćwiczenia muzyczne",
+  "weekly_goal": "Cel tygodniowy",
+  "empty_pieces": "Brak utworów",
+  "sessions_short": "ses.",
+  "zoom_in": "Rozwiń kartę",
+  "zoom_out": "Zwiń kartę",
+  "ed_title": "Tytuł",
+  "ed_layout": "Układ",
+  "ed_goal": "Cel tygodniowy (min)",
+  "ed_illustration": "Pokaż ilustrację",
+  "ed_illustration_theme": "Motyw ilustracji",
+  "ed_zoom": "Domyślnie rozwinięta",
+  "layout_sessions": "Sesje",
+  "layout_pieces": "Utwory",
+  "layout_weekly": "Tydzień",
+  "theme_auto": "Auto (motyw HA)",
+  "theme_day": "Dzień",
+  "theme_night": "Noc"
+};

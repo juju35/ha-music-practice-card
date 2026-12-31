@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Musikøvelse",
+  "weekly_goal": "Ugemål",
+  "empty_pieces": "Ingen stykker tilføjet",
+  "sessions_short": "sess.",
+  "zoom_in": "Udvid kort",
+  "zoom_out": "Skjul kort",
+  "ed_title": "Titel",
+  "ed_layout": "Layout",
+  "ed_goal": "Ugemål (min)",
+  "ed_illustration": "Vis illustration",
+  "ed_illustration_theme": "Illustrationstema",
+  "ed_zoom": "Udvidet som standard",
+  "layout_sessions": "Sessioner",
+  "layout_pieces": "Stykker",
+  "layout_weekly": "Ugentlig",
+  "theme_auto": "Auto (HA-tema)",
+  "theme_day": "Dag",
+  "theme_night": "Nat"
+};

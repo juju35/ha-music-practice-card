@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Muziekstudie",
+  "weekly_goal": "Weekdoel",
+  "empty_pieces": "Nog geen stukken",
+  "sessions_short": "sess.",
+  "zoom_in": "Kaart uitvouwen",
+  "zoom_out": "Kaart samenvouwen",
+  "ed_title": "Titel",
+  "ed_layout": "Indeling",
+  "ed_goal": "Weekdoel (min)",
+  "ed_illustration": "Illustratie tonen",
+  "ed_illustration_theme": "Illustratiethema",
+  "ed_zoom": "Standaard uitgevouwen",
+  "layout_sessions": "Sessies",
+  "layout_pieces": "Stukken",
+  "layout_weekly": "Week",
+  "theme_auto": "Auto (HA-thema)",
+  "theme_day": "Dag",
+  "theme_night": "Nacht"
+};

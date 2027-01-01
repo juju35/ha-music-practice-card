@@ -8,6 +8,7 @@ export default {
   "ed_title": "Virsraksts",
   "ed_layout": "Izkārtojums",
   "ed_weekly_goal_min": "Nedēļas mērķis (min)",
+  "ed_animations": "Animācijas",
   "ed_illustration": "Rādīt ilustrāciju",
   "ed_illustration_theme": "Ilustrācijas tēma",
   "ed_zoom": "Detalizācijas poga",

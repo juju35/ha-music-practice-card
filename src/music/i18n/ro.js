@@ -8,6 +8,7 @@ export default {
   "ed_title": "Titlu",
   "ed_layout": "Aspect",
   "ed_weekly_goal_min": "Obiectiv săptămânal (min)",
+  "ed_animations": "Animații",
   "ed_illustration": "Afișează ilustrația",
   "ed_illustration_theme": "Tema ilustrației",
   "ed_zoom": "Buton de detalii",

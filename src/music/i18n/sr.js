@@ -8,6 +8,7 @@ export default {
   "ed_title": "Наслов",
   "ed_layout": "Распоред",
   "ed_weekly_goal_min": "Недељни циљ (мин)",
+  "ed_animations": "Анимације",
   "ed_illustration": "Прикажи илустрацију",
   "ed_illustration_theme": "Тема илустрације",
   "ed_zoom": "Дугме за детаље",

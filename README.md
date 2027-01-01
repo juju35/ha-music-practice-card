@@ -132,6 +132,7 @@ pieces:
 | `sessions` | both | — | **YAML only.** The sessions of the week (see below) |
 | `pieces` | both | — | **YAML only.** The pieces under way (see below) |
 | `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `animations` | both | `true` | The metronome beats and notes rise from the score until the goal of the week is reached. `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
 | `zoom` | mini | `true` | Detail button at the top right: unfolds the full card and back (`false` removes it) |
 
@@ -153,6 +154,14 @@ pieces:
 | `bpm` | — | Tempo |
 
 ## Screenshots
+
+### Animations
+
+The metronome beats and notes rise until the goal of the week is reached:
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/metronome.gif" alt="the metronome beats and notes rise until the goal of the week is reached, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/metronome-dark.gif" alt="the metronome beats and notes rise until the goal of the week is reached, dark" width="380"> |
 
 ### Music Practice
 

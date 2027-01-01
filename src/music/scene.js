@@ -15,7 +15,7 @@ export function zoomButton(open, t) {
 }
 
 // An upright piano in the sitting room, lit by its floor lamp at night.
-const drawMusic = ({ night }) => {
+const drawMusic = ({ night, playing }) => {
   srand(61);
   const note = (x, y, s = 1, c = "#2b2f36") => place(x, y, oval(0, 0, 1.5, 1.1, c, 'transform="rotate(-18)"') +
     line("M1.3-.4V-6", c, 0.6), s);
@@ -23,7 +23,7 @@ const drawMusic = ({ night }) => {
     rect(0, 60, 520, 22, w) + rect(0, 59, 520, 2, "#ffffff", 0, 'opacity=".6"');
   const metronome = (s = 1) => place(0, 0, shadow(0, 0, 11) + shape("M-10 0L-5.6-25H5.6L10 0Z", "#8a4b25") + shape("M5.6-25L10 0H6L3-25Z", "#6a3718") +
     shape("M-6.4-3L-3.6-21.6H3.6L6.4-3Z", "#ecd9ae") + line(times(6, (i) => `M${-1.6 - i * 0.24} ${-19 + i * 2.6}h${3.2 + i * 0.48}`), "#8a6a3a", 0.4) +
-    line("M0-3.6L5.6-24", "#4b525a", 0.9) + shape("M1.6-15.4L5.6-14.2L4.6-10.6L.8-11.8Z", "#d8a23c") + rect(-11, -2.4, 22, 2.6, "#6a3718", 0.8) +
+    `<g class="${playing ? "beat" : ""}">${line("M0-3.6L5.6-24", "#4b525a", 0.9) + shape("M1.6-15.4L5.6-14.2L4.6-10.6L.8-11.8Z", "#d8a23c")}</g>` + rect(-11, -2.4, 22, 2.6, "#6a3718", 0.8) +
     shape("M-5-25L0-28.4L5-25Z", "#a5622f"), s);
   const piano = (() => {
   const white = times(26, (i) => rect(-74 + i * 5.7, -31.4, 5.3, 5.4, "#fffdf5", 0.5)), black = times(26, (i) => ([0, 1, 3, 4, 5].includes(i % 7) ? rect(-70.5 +
@@ -40,6 +40,7 @@ const drawMusic = ({ night }) => {
     r * 6 + ((i * 5 + r) % 3), 0.6)));
   const stool = shadow(0, 0, 18) + line("M-14 0V-15M14 0V-15", "#85403a", 2.6) + rect(-18, -21, 36, 6.4, "#39414c", 2.6) +
     line("M-15-20H15", "#707c8a", 0.8) + times(4, (i) => disc(-11 + i * 7.4, -17.6, 0.6, "#98a3af")) + rect(-16, -15, 32, 2, "#6b2f2a");
+  const notes = playing ? [[398, 26], [410, 24], [421, 27]].map(([x, y], i) => `<g class="note n${i}">${note(x, y, 1.9, night ? "#ffe2a0" : "#5b21b6")}</g>`).join("") : "";
   return {
     sky: ["#dbe7e4", "#dbe7e4"],
     back: room("#dce8e3", "#c6d8d1", "#b9ccc4") + line(times(24, (i) => `M${i * 22 + 3} 64h16v14h-16z`), "#9fb8ae", 0.7),
@@ -49,8 +50,8 @@ const drawMusic = ({ night }) => {
       shape("M-13-52L-8-70H8L13-52Z", "#f0e2bd") + line("M-8.6-52L-5-70M-3-52L-1.6-70M3-52L1.6-70M8.6-52L5-70", "#d3bf8c", 0.6) +
       rect(-13.4, -53, 26.8, 1.6, "#c9952f", 0.6)),
     ground: parquet("#a9784c", "#98693f", "#6f4b2b"),
-    glow: night ? shape("M490 30L472 82H520V82L516 30Z", "#ffe6a0", 'opacity=".16"') + shape("M490 30L495 12H511L516 30Z", "#ffe2a0") +
-      line("M494.4 30L498 12M500 30L501.4 12M506 30L504.6 12M511.6 30L508 12", "#d9ae5a", 0.6) : "",
+    glow: notes + (night ? shape("M490 30L472 82H520V82L516 30Z", "#ffe6a0", 'opacity=".16"') + shape("M490 30L495 12H511L516 30Z", "#ffe2a0") +
+      line("M494.4 30L498 12M500 30L501.4 12M506 30L504.6 12M511.6 30L508 12", "#d9ae5a", 0.6) : ""),
     indoors: true,
   };
 };

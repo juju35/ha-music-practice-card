@@ -51,3 +51,8 @@ test("the scene follows what the card knows", () => {
   assert.ok(musicScene({ night: true, uid: "t1" }).includes("#ffe2a0"));
   assert.ok(!musicScene({ night: false, uid: "t1" }).includes("#ffe2a0"));
 });
+
+test("the ground bar keeps one plain colour: the veil behind the title stops above it", () => {
+  const veil = mod.MP_CSS.match(/\.banner \.scrim \{([^}]*)\}/)[1];
+  assert.match(veil, /inset: 0 0 max\(8px, 1\.539cqw\)/);
+});

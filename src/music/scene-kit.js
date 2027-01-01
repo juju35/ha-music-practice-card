@@ -31,6 +31,12 @@ export const parquet = (a = "#b98a58", b = "#a87948", l = "#7f5831") => rect(0, 
 const lg = (id, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 const stars = () => { srand(5); return times(26, () => disc(rnd(180, 515), rnd(3, 34), rnd(0.35, 0.9), "#f4efd0")); };
 
+// The scene is never enlarged: on a card wider than 520 px, its background goes on to the left, mirrored, and so does
+// its ground, repeated.
+const onwards = (part, moves) => moves.map((move) => `<use href="#@${part}" transform="${move}"/>`).join("");
+const MIRRORED = ["scale(-1 1)", "translate(-1040)", "translate(-1040) scale(-1 1)"];
+const REPEATED = ["translate(-520)", "translate(-1040)", "translate(-1560)"];
+
 // The scene, drawn once per state and per lighting: « @ » stands for the id of the card, so that several share a page.
 const drawn = new Map();
 export function sceneSvg(draw, { night, uid, ...state }) {
@@ -40,8 +46,9 @@ export function sceneSvg(draw, { night, uid, ...state }) {
     const { sky, back, front, ground, glow = "", indoors } = draw({ night, ...state });
     drawn.set(
       key,
-      `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-    ${tone(`<defs>${lg("@sky", ...sky)}</defs><rect width="520" height="90" fill="url(#@sky)"/>`, night, true)}${night && !indoors ? stars() : ""}${tone(back, night, true)}${tone(front + ground, night)}${glow}
+      `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+    ${tone(`<defs>${lg("@sky", ...sky)}</defs>`, night, true)}<g id="@wall">${tone('<rect width="520" height="90" fill="url(#@sky)"/>', night, true)}${night && !indoors ? stars() : ""}${tone(back, night, true)}</g>
+    ${onwards("wall", MIRRORED)}${tone(front, night)}<g id="@ground">${tone(ground, night)}</g>${onwards("ground", REPEATED)}${glow}
   </svg>`,
     );
   }

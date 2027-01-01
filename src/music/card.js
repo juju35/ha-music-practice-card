@@ -1,20 +1,12 @@
+import { CardBase, esc } from "./base.js";
 import { MP_ICONS, musicScene, svgPath, zoomButton } from "./scene.js";
 import { MP_CSS } from "./styles.js";
-import { normalizeConfig, practiceSummary, weeklyBuckets } from "./model.js";
-import { STRINGS } from "./i18n/strings.js";
+import { DAYS, normalizeConfig, practiceSummary, weeklyBuckets } from "./model.js";
 
-export const mpWords = (h) => STRINGS[h?.language] || STRINGS[h?.language?.split("-")[0]] || STRINGS.en;
+export class MusicPracticeCard extends CardBase {
+  static prefix = "mp";
+  static css = MP_CSS;
 
-export const esc = (v) =>
-  String(v ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-
-let uidSeq = 0;
-
-export class MusicPracticeCard extends HTMLElement {
   static getStubConfig() {
     return {
       layout: "sessions",
@@ -34,96 +26,47 @@ export class MusicPracticeCard extends HTMLElement {
     return document.createElement("music-practice-card-editor");
   }
 
-  constructor() {
-    super();
-    this.attachShadow({ mode: "open" });
-    this._uid = `mp${++uidSeq}`;
-    this._content = null;
-    this._hassSig = null;
-    this._extraMin = 0;
-    this.open = false;
+  _normalize(config) {
+    return normalizeConfig(config);
   }
 
-  setConfig(config) {
-    this._config = normalizeConfig(config);
-    this._content = null;
-    if (this._config.zoom === false) this.open = false;
-    this._render();
+  _watched() {
+    return [this._config.minutes_entity].filter(Boolean);
   }
 
-  set hass(hass) {
-    this._hass = hass;
-    if (!this._config) return;
-    const ids = [];
-    const sig = [hass?.language, Boolean(hass?.themes?.darkMode), ...ids.map((id) => hass?.states?.[id])];
-    if (this._hassSig && sig.length === this._hassSig.length && sig.every((v, i) => v === this._hassSig[i])) return;
-    this._hassSig = sig;
-    this._render();
+  // The minutes added from the card are kept in a number helper: without one, there is nothing to add to.
+  get _added() {
+    const n = Number(this._hass?.states?.[this._config.minutes_entity]?.state);
+    return Number.isFinite(n) ? n : null;
   }
 
-  get hass() {
-    return this._hass;
+  _act(target) {
+    const more = Number(target.closest("[data-add]")?.dataset.add);
+    const entity = this._config.minutes_entity;
+    if (more && this._added != null) this._hass.callService(entity.split(".")[0], "set_value", { value: this._added + more }, { entity_id: entity });
+  }
+
+  _dayName(day) {
+    const at = DAYS.indexOf(day);
+    // 1 January 2024 was a Monday.
+    return at < 0 ? day || "" : new Date(2024, 0, 1 + at).toLocaleDateString(this._hass?.language || "en", { weekday: "short" });
   }
 
   getCardSize() {
     return this.mini && !this.open ? 2 : 5;
   }
 
-  connectedCallback() {
-    this._render();
-  }
-
-  disconnectedCallback() {
-  }
-
-  _fill(className, html) {
-    const content = `${className}\n${html}`;
-    if (content === this._content) return false;
-    this._content = content;
-    let card = this.shadowRoot.querySelector("ha-card");
-    if (!card) {
-      this.shadowRoot.innerHTML = `<style>${MP_CSS}</style><ha-card class="${className}">${html}</ha-card>`;
-      card = this.shadowRoot.querySelector("ha-card");
-      card.addEventListener("click", (ev) => {
-        const zoom = ev.target.closest(".zoom");
-        if (zoom) {
-          ev.stopPropagation();
-          this.open = !this.open;
-          this._render();
-          if (ev.detail === 0) this.shadowRoot.querySelector(".zoom")?.focus({ preventScroll: true });
-          return;
-        }
-        const addBtn = ev.target.closest("button[data-add]");
-        if (addBtn) {
-          this._extraMin += Number(addBtn.dataset.add) || 0;
-          this._render();
-        }
-      });
-      return true;
-    }
-    card.className = className;
-    card.innerHTML = html;
-    return true;
-  }
-
-  _t(key) {
-    return mpWords(this._hass)[key] ?? STRINGS.en[key] ?? key;
-  }
-
   _sessionsBody(summary) {
     const goalTile = `<div class="tile tone-${summary.tone}">
       <div class="kv"><strong>${esc(this._t("weekly_goal"))}</strong><span>${summary.total} / ${summary.goal} min</span></div>
       <div class="bar"><span style="width:${summary.pct}%"></span></div>
-      <div class="actions" style="margin-top:8px">
-        <button type="button" data-add="15">+15m</button>
-        <button type="button" data-add="30">+30m</button>
-      </div>
+      ${this._added == null ? "" : `<div class="actions" style="margin-top:8px">${[15, 30].map((n) => `<button type="button" data-add="${n}">+${n} min</button>`).join("")}</div>`}
     </div>`;
     const list = summary.sessions
       .map(
         (s) => `<div class="tile">
           <div class="kv"><strong>${esc(s.piece || s.instrument)}</strong><span class="sbadge">${Number(s.minutes) || 0} min</span></div>
-          <div class="kv" style="margin-top:3px"><span>${esc(s.instrument || "")}</span><span>${esc(s.day || "")}</span></div>
+          <div class="kv" style="margin-top:3px"><span>${esc(s.instrument || "")}</span><span>${esc(this._dayName(s.day))}</span></div>
         </div>`,
       )
       .join("");
@@ -144,12 +87,12 @@ export class MusicPracticeCard extends HTMLElement {
   }
 
   _weeklyBody(sessions) {
-    const buckets = weeklyBuckets(sessions, this._extraMin);
+    const buckets = [...weeklyBuckets(sessions).map((b) => ({ ...b, day: this._dayName(b.day) })), ...(this._added ? [{ day: this._t("ed_minutes_entity"), minutes: this._added }] : [])];
     const maxMin = Math.max(30, ...buckets.map((b) => b.minutes));
     return `<div class="list">${buckets
       .map(
         (b) => `<div class="tile">
-          <div class="kv"><strong>${b.day}</strong><span>${b.minutes} min</span></div>
+          <div class="kv"><strong>${esc(b.day)}</strong><span>${b.minutes} min</span></div>
           <div class="bar"><span style="width:${Math.round((b.minutes / maxMin) * 100)}%"></span></div>
         </div>`,
       )
@@ -162,7 +105,7 @@ export class MusicPracticeCard extends HTMLElement {
     const hass = this._hass || { language: "en", states: {}, themes: { darkMode: false } };
     const dark = Boolean(hass.themes?.darkMode);
     const night = cfg.illustration_theme === "auto" ? dark : cfg.illustration_theme === "night";
-    const summary = practiceSummary(cfg, this._extraMin);
+    const summary = practiceSummary(cfg, this._added ?? 0);
 
     const title = cfg.title || this._t("card_title");
     const sub = `${summary.total} / ${summary.goal} min · ${summary.sessions.length} ${this._t("sessions_short")}`;

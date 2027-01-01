@@ -35,12 +35,19 @@ test("charter: no filled buttons, 10 px tiles, 90 px banner, 40 px badge", () =>
   assert.ok(buttonTransparent && hoverTintOk && tileRadiusOk && bannerHeightOk && badgeSizeOk);
 });
 
-test("scenes render for all 3 layouts in day and night without round halos", () => {
-  for (const layout of ["sessions", "pieces", "weekly"]) {
-    for (const night of [false, true]) {
-      const svg = musicScene({ layout, night, uid: "t1" });
-      assert.ok(svg.includes('viewBox="0 0 520 90"'));
-      assert.ok(!svg.includes("radialGradient"));
-    }
+test("the scene is drawn by day and by night, without round halos, and with ids of its own", () => {
+  for (const night of [false, true]) {
+    const svg = musicScene({ night, uid: "t1" });
+    assert.ok(svg.includes('viewBox="0 0 520 90"'));
+    assert.ok(!svg.includes("radialGradient"));
+    assert.ok(!/undefined|NaN|@/.test(svg));
+    assert.ok(svg.includes('id="t1-sky"') || svg.includes('id="t1sky"'));
+    assert.ok(!musicScene({ night, uid: "t2" }).includes('"t1'));
   }
+});
+
+test("the scene follows what the card knows", () => {
+  // The lamp is lit at night only.
+  assert.ok(musicScene({ night: true, uid: "t1" }).includes("#ffe2a0"));
+  assert.ok(!musicScene({ night: false, uid: "t1" }).includes("#ffe2a0"));
 });

@@ -28,6 +28,7 @@ Log practice sessions by instrument and piece and follow progress towards a week
 
 - **+15 and +30 minutes in one tap**, added to a number helper of Home Assistant
 - **Green once the goal is reached**, amber from half of it
+- The illustrated header shows an upright piano, lit by its lamp at night
 - Visual editor for both cards
 - Light and dark themes
 - 22 languages, those of Home Assistant; English is used for the others

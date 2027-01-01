@@ -112,7 +112,7 @@ export class MusicPracticeCard extends CardBase {
     const pillTxt = `${summary.pct}%`;
 
     const header = `<header class="banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${summary.tone}">
-      ${cfg.illustration ? `${musicScene({ layout: cfg.layout, night, uid: this._uid })}<div class="scrim"></div>` : ""}
+      ${cfg.illustration ? `${musicScene({ night, uid: this._uid })}<div class="scrim"></div>` : ""}
       <div class="head">
         <div class="badge">${svgPath(MP_ICONS.note)}</div>
         <div class="titles">

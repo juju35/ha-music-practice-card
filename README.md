@@ -42,7 +42,7 @@ Log practice sessions by instrument and piece and follow progress towards a week
 ### Music Practice Mini
 
 - The same header, alone, 90 px high
-- A detail button that unfolds the full card, and folds it back
+- A detail button that unfolds the full card, and folds it back, as does a click anywhere else
 
 ## Supported integrations
 

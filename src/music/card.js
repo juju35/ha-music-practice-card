@@ -111,17 +111,16 @@ export class MusicPracticeCard extends CardBase {
     const sub = `${summary.total} / ${summary.goal} min · ${summary.sessions.length} ${this._t("sessions_short")}`;
     const pillTxt = `${summary.pct}%`;
 
-    const header = `<header class="banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${summary.tone}">
-      ${cfg.illustration ? `${musicScene({ night, uid: this._uid })}<div class="scrim"></div>` : ""}
-      <div class="head">
+    const look = `banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${summary.tone}`;
+    const art = cfg.illustration ? `${musicScene({ night, uid: this._uid })}<div class="scrim"></div>` : "";
+    const head = `<div class="head">
         <div class="badge">${svgPath(MP_ICONS.note)}</div>
         <div class="titles">
           <div class="trow"><span class="name">${esc(title)}</span><span class="pill"><span class="dot"></span>${esc(pillTxt)}</span></div>
           <div class="sub">${esc(sub)}</div>
         </div>
       </div>
-      ${this.mini && cfg.zoom ? zoomButton(this.open, (k) => this._t(k)) : ""}
-    </header>`;
+      ${this.mini && cfg.zoom ? zoomButton(this.open, (k) => this._t(k)) : ""}`;
 
     let body = "";
     if (!this.mini || this.open) {
@@ -134,6 +133,6 @@ export class MusicPracticeCard extends CardBase {
       body = `<div class="body">${inner}</div>`;
     }
 
-    this._fill(`${dark ? "dark" : ""} tone-${summary.tone}`.trim(), `${header}${body}`);
+    this._fill(`${dark ? "dark" : ""} tone-${summary.tone}`.trim(), { look, art, head, body });
   }
 }

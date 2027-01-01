@@ -1,0 +1,11 @@
+import "./card-picker.js";
+import "./music/i18n/strings.js";
+import "./music/base.js";
+import "./music/model.js";
+import "./music/styles.js";
+import "./music/scene-kit.js";
+import "./music/scene.js";
+import "./music/card.js";
+import "./music/mini.js";
+import "./music/editor.js";
+import "./music/register.js";

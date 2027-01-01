@@ -1,0 +1,31 @@
+{
+  "name": "ha-music-practice-card",
+  "version": "1.0.0",
+  "description": "Home Assistant Lovelace card to log music practice sessions by instrument and piece towards a weekly goal",
+  "type": "module",
+  "main": "dist/music-practice-card.js",
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/minify.mjs",
+    "check": "npm run build && node --check dist/music-practice-card.js",
+    "pretest": "npm run build",
+    "test": "node --test test/*.test.mjs",
+    "screenshots": "npm run build && node scripts/screenshots.mjs",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=\"report/assembled-*.mjs\" test/*.test.mjs",
+    "precoverage": "npm run build"
+  },
+  "keywords": [
+    "home-assistant",
+    "lovelace",
+    "custom-card",
+    "music",
+    "practice"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@mdi/js": "^7.4.47",
+    "acorn": "^8.19.2",
+    "css-tree": "^3.2.1",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1"
+  }
+}

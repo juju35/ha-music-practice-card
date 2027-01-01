@@ -61,3 +61,9 @@ test("the scene is never enlarged: on a wide card, its background goes on to the
   assert.match(mod.MP_CSS, /\.banner \.scene \{[^}]*width: max\(100%, 520px\)/);
   assert.equal(distCode.includes("xMaxYMax slice"), false);
 });
+
+test("the metronome stops once the goal is reached", () => {
+  const scene = (state) => musicScene({ night: false, uid: "t1", ...state });
+  assert.ok(scene({ playing: true }).includes('class="beat"'));
+  assert.ok(!/class="(beat|note)/.test(scene({ playing: false })));
+});

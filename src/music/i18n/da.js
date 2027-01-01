@@ -8,6 +8,7 @@ export default {
   "ed_title": "Titel",
   "ed_layout": "Layout",
   "ed_weekly_goal_min": "Ugemål (min)",
+  "ed_animations": "Animationer",
   "ed_illustration": "Vis illustration",
   "ed_illustration_theme": "Illustrationstema",
   "ed_zoom": "Detaljeknap",

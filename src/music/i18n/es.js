@@ -8,6 +8,7 @@ export default {
   "ed_title": "Título",
   "ed_layout": "Diseño",
   "ed_weekly_goal_min": "Meta semanal (min)",
+  "ed_animations": "Animaciones",
   "ed_illustration": "Mostrar ilustración",
   "ed_illustration_theme": "Tema de ilustración",
   "ed_zoom": "Botón de detalle",

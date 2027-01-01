@@ -3,6 +3,7 @@ import { words } from "./base.js";
 const EDITOR_DEFAULTS = {
   layout: "sessions",
   illustration: true,
+  animations: true,
   illustration_theme: "auto",
   weekly_goal_min: 180,
   zoom: true,
@@ -54,6 +55,7 @@ export class MusicPracticeCardEditor extends HTMLElement {
       { name: "weekly_goal_min", selector: { number: { min: 15, max: 1200, step: 15 } } },
       { name: "minutes_entity", selector: { entity: { domain: ["input_number", "number"] } } },
       { name: "illustration", selector: { boolean: {} } },
+      { name: "animations", selector: { boolean: {} } },
       select("illustration_theme", ["auto", "day", "night"], "theme_"),
       ...(this.mini ? [{ name: "zoom", selector: { boolean: {} } }] : []),
     ];

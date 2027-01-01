@@ -8,6 +8,7 @@ export default {
   "ed_title": "Заголовок",
   "ed_layout": "Макет",
   "ed_weekly_goal_min": "Цель на неделю (мин)",
+  "ed_animations": "Анимации",
   "ed_illustration": "Показать иллюстрацию",
   "ed_illustration_theme": "Тема иллюстрации",
   "ed_zoom": "Кнопка подробностей",

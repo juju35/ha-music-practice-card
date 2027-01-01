@@ -8,6 +8,7 @@ export default {
   "ed_title": "Názov",
   "ed_layout": "Rozloženie",
   "ed_weekly_goal_min": "Týždenný cieľ (min)",
+  "ed_animations": "Animácie",
   "ed_illustration": "Zobraziť ilustráciu",
   "ed_illustration_theme": "Téma ilustrácie",
   "ed_zoom": "Tlačidlo podrobností",

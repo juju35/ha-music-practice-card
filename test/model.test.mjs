@@ -10,8 +10,8 @@ test("computes weekly practice goal and buckets", () => {
   assert.equal(s.pct, 100);
   assert.equal(s.tone, "ok");
 
-  const b = weeklyBuckets([{ day: "Mon", minutes: 30 }], 15);
+  const b = weeklyBuckets([{ day: "Mon", minutes: 30 }, { minutes: 15 }]);
   assert.equal(b[0].minutes, 30);
-  assert.equal(b[6].minutes, 15);
+  assert.equal(b[6].minutes, 0, "a session without its day is in no day");
   assert.equal(normalizeConfig({ layout: "bad" }).layout, "sessions");
 });

@@ -21,20 +21,39 @@ Log practice sessions by instrument and piece and follow progress towards a week
 
 | Card | Type | What it shows |
 |---|---|---|
-| Music Practice | `custom:music-practice-card` | Full card with three layouts: `sessions`, `pieces`, `weekly` |
-| Music Practice Mini | `custom:music-practice-mini-card` | Compact 90 px illustrated header with expandable zoom button |
+| Music Practice | `custom:music-practice-card` | The illustrated header, then one of three layouts: `sessions`, `pieces`, `weekly` |
+| Music Practice Mini | `custom:music-practice-mini-card` | The header alone; a button unfolds the full card |
 
 ## Features
 
-- **Three layouts**: `sessions`, `pieces`, `weekly`
-- **Mini card** (`custom:music-practice-mini-card`) with expandable `.zoom` toggle
-- **Visual editor** for title, layout, illustration theme, and mini card behavior
-- **90 px illustrated day/night SVG header** with light/dark theme support
-- **22 languages** with English inline and 21 lazy-loaded translation bundles
+- **+15 and +30 minutes in one tap**, added to a number helper of Home Assistant
+- **Green once the goal is reached**, amber from half of it
+- Visual editor for both cards
+- Light and dark themes
+- 22 languages, those of Home Assistant; English is used for the others
+- No external dependency: the scenes and the icons are drawn in SVG
+
+### Music Practice
+
+- **Sessions (`sessions`)**: The weekly goal and its progress, then the sessions of the week.
+- **Pieces (`pieces`)**: Each piece with its mastery and its tempo.
+- **Week (`weekly`)**: The minutes of each day.
+
+### Music Practice Mini
+
+- The same header, alone, 90 px high
+- A detail button that unfolds the full card, and folds it back
+
+## Supported integrations
+
+| Integration | What the cards read |
+|---|---|
+| [Number helper](https://www.home-assistant.io/integrations/input_number/) (`input_number`) or `number` | Minutes practised this week, added to the written sessions; written by the **+15** and **+30** buttons |
 
 ## Prerequisites
 
-- Home Assistant 2024.1.0 or newer.
+- Home Assistant 2024.8.0 or newer.
+- Nothing else is required: sessions and pieces are written in the options. A number helper (maximum high enough for a week, such as 1200) is needed only for the **+15** and **+30** buttons.
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
@@ -64,36 +83,125 @@ Or manually:
 
 ## Configuration
 
+### Visual editor
+
+Both cards have a visual editor. The options marked **YAML only** below are written in the code editor.
+
+### Minimal
+
 ```yaml
 type: custom:music-practice-card
-layout: sessions # sessions | pieces | weekly
-illustration: true
-illustration_theme: auto # auto | day | night
 ```
+
+### Full example
+
+```yaml
+type: custom:music-practice-card
+layout: sessions
+weekly_goal_min: 180
+minutes_entity: input_number.practice_minutes
+sessions:
+  - instrument: Violin
+    piece: Partita No. 2
+    minutes: 45
+    day: Tue
+  - instrument: Cello
+    piece: Suite No. 1
+    minutes: 35
+    day: Thu
+pieces:
+  - name: Partita No. 2
+    instrument: Violin
+    mastery: 84
+    bpm: 76
+  - name: Suite No. 1
+    instrument: Cello
+    mastery: 62
+    bpm: 88
+```
+
+### Options reference
+
+| Option | Card | Default | Description |
+|---|---|---|---|
+| `title` | both | `Music Practice` | Title of the card |
+| `layout` | both | `sessions` | `sessions`, `pieces` or `weekly` |
+| `weekly_goal_min` | both | `180` | Weekly goal, in minutes |
+| `minutes_entity` | both | — | The number helper that counts the minutes of the week. Without it, no buttons |
+| `sessions` | both | — | **YAML only.** The sessions of the week (see below) |
+| `pieces` | both | — | **YAML only.** The pieces under way (see below) |
+| `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
+| `zoom` | mini | `true` | Detail button at the top right: unfolds the full card and back (`false` removes it) |
+
+### Keys of a session (`sessions`)
+
+| Key | Default | Description |
+|---|---|---|
+| `instrument`, `piece` | — | What was played |
+| `minutes` | `0` | Length |
+| `day` | — | `Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat` or `Sun`; shown in your language |
+
+### Keys of a piece (`pieces`)
+
+| Key | Default | Description |
+|---|---|---|
+| `name` | — | Title |
+| `instrument` | — | Instrument |
+| `mastery` | `0` | Percentage |
+| `bpm` | — | Tempo |
 
 ## Screenshots
 
-| Sessions | Pieces | Weekly | Mini |
-| --- | --- | --- | --- |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/sessions-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/sessions.png" alt="Music Practice sessions" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/pieces-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/pieces.png" alt="Music Practice pieces" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/weekly-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/weekly.png" alt="Music Practice weekly" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/mini-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/mini.png" alt="Music Practice mini" width="200"></picture> |
+### Music Practice
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/sessions.png" alt="Music Practice, sessions, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/sessions-dark.png" alt="Music Practice, sessions, dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/pieces.png" alt="Music Practice, pieces, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/pieces-dark.png" alt="Music Practice, pieces, dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/weekly.png" alt="Music Practice, week, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/weekly-dark.png" alt="Music Practice, week, dark" width="380"> |
+
+### Music Practice Mini
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/mini.png" alt="Music Practice Mini, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-music-practice-card/main/screenshots/mini-dark.png" alt="Music Practice Mini, dark" width="380"> |
 
 ## How it works
 
-Practice minutes are summed against your weekly goal and bucketed across the seven days of the week. Quick `+15m` and `+30m` outline buttons update the view in place without collapsing scroll position.
+The helper is not reset by the card. An automation does it every Monday:
+
+```yaml
+triggers:
+  - trigger: time
+    at: "00:00:00"
+conditions:
+  - condition: time
+    weekday: [mon]
+actions:
+  - action: input_number.set_value
+    target:
+      entity_id: input_number.practice_minutes
+    data:
+      value: 0
+```
+
+The card is redrawn only when something it shows has changed: the other updates of Home Assistant cost nothing, and the page never scrolls by itself.
 
 ## Development
 
 ```bash
 npm ci
+npm run build
 npm run check
 npm test
 ```
 
-Screenshots are generated automatically by the **Screenshots** workflow via `npm run screenshots`.
+The screenshots are rendered by the **Screenshots** workflow (`npm run screenshots`): do not commit them by hand.
 
 ### Releasing
 
-1. Bump `version` in `package.json` (and `package-lock.json`)
+1. Bump `version` in `package.json` and run `npm install` for `package-lock.json`
 2. Add a `## <version> - <date>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-music-practice-card/blob/main/CHANGELOG.md)
 3. Merge to `main`, then run the **Release** workflow by hand (`gh workflow run release.yml`)
 

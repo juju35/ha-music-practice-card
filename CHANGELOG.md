@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+- A duration that is negative or not a number no longer changes the total nor the chart
+
 ## 1.1.0 - 2027-01-01
 
 ### Features

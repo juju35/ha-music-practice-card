@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.1 - 2027-01-02
 
 ### Fixes
 - A duration that is negative or not a number no longer changes the total nor the chart

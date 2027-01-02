@@ -15,3 +15,9 @@ test("computes weekly practice goal and buckets", () => {
   assert.equal(b[6].minutes, 0, "a session without its day is in no day");
   assert.equal(normalizeConfig({ layout: "bad" }).layout, "sessions");
 });
+
+test("bad durations cannot reduce a week or produce infinite chart widths", () => {
+  const sessions = [null, ...[30, -40, "Infinity"].map((minutes) => ({ day: "Mon", minutes }))];
+  assert.equal(practiceSummary({ sessions }, "Infinity").total, 30);
+  assert.equal(weeklyBuckets(sessions)[0].minutes, 30);
+});

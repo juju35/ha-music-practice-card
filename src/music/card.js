@@ -37,7 +37,7 @@ export class MusicPracticeCard extends CardBase {
   // The minutes added from the card are kept in a number helper: without one, there is nothing to add to.
   get _added() {
     const n = Number(this._hass?.states?.[this._config.minutes_entity]?.state);
-    return Number.isFinite(n) ? n : null;
+    return Number.isFinite(n) && n >= 0 ? n : null;
   }
 
   _act(target) {
